@@ -5,6 +5,7 @@
     {
       "facets": {
         "dataSource": {
+          "_deleted": true,
           "_producer": "https://github.com/pedrobtz/openlineage",
           "_schemaURL": "https://openlineage.io/spec/facets/1-0-1/DatasourceDatasetFacet.json#/$defs/DatasourceDatasetFacet",
           "name": "warehouse",

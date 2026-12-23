@@ -146,7 +146,9 @@ def all_facets_event():
                 facets={
                     "schema": schema,
                     "dataSource": datasource_dataset.DatasourceDatasetFacet(
-                        name="warehouse", uri="postgres://warehouse"
+                        name="warehouse",
+                        uri="postgres://warehouse",
+                        deleted=True,
                     ),
                     "tags": tags_dataset.TagsDatasetFacet(
                         tags=[

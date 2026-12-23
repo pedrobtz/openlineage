@@ -35,6 +35,49 @@ test_that("every typed facet matches the Python golden fixture (#35)", {
   )
 })
 
+collect_s7_classes <- function(x) {
+  if (S7::S7_inherits(x, S7::S7_object)) {
+    name <- S7::prop(S7::S7_class(x), "name")
+    nested <- unlist(
+      lapply(S7::props(x), collect_s7_classes),
+      use.names = FALSE
+    )
+    return(unique(c(name, nested)))
+  }
+
+  if (is.list(x)) {
+    return(unique(unlist(
+      lapply(x, collect_s7_classes),
+      use.names = FALSE
+    )))
+  }
+
+  character()
+}
+
+has_deleted_field <- function(x) {
+  if (!is.list(x)) {
+    return(FALSE)
+  }
+
+  if (isTRUE(x[["_deleted"]])) {
+    return(TRUE)
+  }
+
+  any(vapply(x, has_deleted_field, logical(1)))
+}
+
+test_that("all_facets_event() covers every facet and record wire map (#82)", {
+  classes <- collect_s7_classes(all_facets_event())
+
+  expect_identical(setdiff(names(.ol_facet_wire_maps), classes), character())
+  expect_identical(setdiff(names(.ol_record_wire_maps), classes), character())
+})
+
+test_that("all-facets fixture covers a typed facet with _deleted (#82)", {
+  expect_true(has_deleted_field(read_json_fixture("all-facets.json")))
+})
+
 test_that("generic numbers match the Python golden fixture (#22)", {
   facet <- ol_facet(
     "https://example.com/NumbersRunFacet.json",
