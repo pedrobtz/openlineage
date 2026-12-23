@@ -137,7 +137,8 @@ all_facets_event <- function() {
           )),
           dataSource = DatasourceDatasetFacet(
             "warehouse",
-            "postgres://warehouse"
+            "postgres://warehouse",
+            deleted = TRUE
           ),
           tags = TagsDatasetFacet(list(
             ol_tag("pii", "true", source = "USER", field = "id")
