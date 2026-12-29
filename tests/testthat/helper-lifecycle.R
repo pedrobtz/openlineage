@@ -51,6 +51,20 @@ complete_event_with_datasets <- function() {
   )
 }
 
+# The names of every S7 class in `x`, at any depth.
+s7_class_names <- function(x) {
+  is_s7 <- S7::S7_inherits(x)
+  children <- if (is_s7) {
+    S7::props(x)
+  } else if (is.list(x)) {
+    x
+  }
+  unique(c(
+    if (is_s7) S7::prop(S7::S7_class(x), "name"),
+    unlist(lapply(children, s7_class_names), use.names = FALSE)
+  ))
+}
+
 # The event in fixtures/all-facets.json, built with the package's
 # constructors; generate-fixtures.py builds it with the Python client.
 all_facets_event <- function() {
@@ -94,7 +108,11 @@ all_facets_event <- function() {
       "example",
       "all-facets",
       facets = list(
-        sql = SQLJobFacet("SELECT * FROM source", dialect = "ansi"),
+        sql = SQLJobFacet(
+          "SELECT * FROM source",
+          dialect = "ansi",
+          deleted = TRUE
+        ),
         sourceCodeLocation = SourceCodeLocationJobFacet(
           "git",
           "https://github.com/example/project/blob/main/job.R",
@@ -137,7 +155,8 @@ all_facets_event <- function() {
           )),
           dataSource = DatasourceDatasetFacet(
             "warehouse",
-            "postgres://warehouse"
+            "postgres://warehouse",
+            deleted = TRUE
           ),
           tags = TagsDatasetFacet(list(
             ol_tag("pii", "true", source = "USER", field = "id")

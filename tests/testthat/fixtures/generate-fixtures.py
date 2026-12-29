@@ -85,7 +85,7 @@ def all_facets_event():
         ),
     }
     job_facets = {
-        "sql": sql_job.SQLJobFacet(query="SELECT * FROM source", dialect="ansi"),
+        "sql": sql_job.SQLJobFacet(query="SELECT * FROM source", dialect="ansi", deleted=True),
         "sourceCodeLocation": source_code_location_job.SourceCodeLocationJobFacet(
             type="git",
             url="https://github.com/example/project/blob/main/job.R",
@@ -146,7 +146,7 @@ def all_facets_event():
                 facets={
                     "schema": schema,
                     "dataSource": datasource_dataset.DatasourceDatasetFacet(
-                        name="warehouse", uri="postgres://warehouse"
+                        name="warehouse", uri="postgres://warehouse", deleted=True
                     ),
                     "tags": tags_dataset.TagsDatasetFacet(
                         tags=[
