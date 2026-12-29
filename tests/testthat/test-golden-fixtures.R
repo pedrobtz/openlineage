@@ -35,6 +35,21 @@ test_that("every typed facet matches the Python golden fixture (#35)", {
   )
 })
 
+test_that("the golden event covers every wire map (#82)", {
+  used <- s7_class_names(all_facets_event())
+  mapped <- c(names(.ol_facet_wire_maps), names(.ol_record_wire_maps))
+  expect_identical(setdiff(mapped, used), character())
+})
+
+test_that("the golden fixture deletes a typed dataset and job facet (#82)", {
+  # Read by path: the Python client, not this package, wrote these values.
+  event <- read_json_fixture("all-facets.json")
+  expect_true(event$inputs[[1]]$facets$dataSource$`_deleted`)
+  expect_true(event$job$facets$sql$`_deleted`)
+  # A facet that is not deleted leaves the field out.
+  expect_false("_deleted" %in% names(event$inputs[[1]]$facets$schema))
+})
+
 test_that("generic numbers match the Python golden fixture (#22)", {
   facet <- ol_facet(
     "https://example.com/NumbersRunFacet.json",
