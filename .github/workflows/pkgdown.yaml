@@ -26,4 +26,4 @@ jobs:
       group: pkgdown-${{ github.event_name != 'pull_request' || github.run_id }}
     permissions:
       contents: write
-    uses: pedrobtz/r-actions/.github/workflows/pkgdown.yml@v1
+    uses: pedrobtz/r-actions/.github/workflows/pkgdown.yml@pr-budgets

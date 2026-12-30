@@ -18,7 +18,7 @@ name: cran-checks
 
 jobs:
   cran-checks:
-    uses: pedrobtz/r-actions/.github/workflows/cran-checks.yml@v1
+    uses: pedrobtz/r-actions/.github/workflows/cran-checks.yml@pr-budgets
     permissions:
       issues: write
 
