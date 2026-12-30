@@ -17,5 +17,5 @@ A single UUID string.
 
 ``` r
 new_run_id()
-#> [1] "7abab566-3833-402e-8d09-d12c5bdd15c3"
+#> [1] "f336dbe6-045e-4d56-9d1b-8989aa9b4e2e"
 ```

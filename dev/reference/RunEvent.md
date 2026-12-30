@@ -69,7 +69,7 @@ RunEvent(
 )
 #> <openlineage::RunEvent>
 #>  @ run       : <openlineage::Run>
-#>  .. @ run_id: chr "1b879b00-face-4a18-bcba-909f29d8469c"
+#>  .. @ run_id: chr "817ad67a-57ba-4106-bf0b-9cc95b2d3bab"
 #>  .. @ facets: Named list()
 #>  @ job       : <openlineage::Job>
 #>  .. @ namespace: chr "example-scheduler"
