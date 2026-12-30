@@ -30,7 +30,7 @@ jobs:
       || contains(github.event.pull_request.labels.*.name, 'full-ci')
       || !(contains(github.event.pull_request.labels.*.name, 'ci:docs')
         || contains(github.event.pull_request.labels.*.name, 'skip-ci:R-CMD-check'))
-    uses: pedrobtz/r-actions/.github/workflows/r-cmd-check.yml@v1
+    uses: pedrobtz/r-actions/.github/workflows/r-cmd-check.yml@pr-budgets
     with:
       # Quick on pull requests. Full on the weekly schedule, on a manual
       # dispatch, and on a pull request labelled `full-ci`.
