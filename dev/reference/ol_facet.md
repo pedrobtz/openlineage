@@ -77,7 +77,7 @@ facet <- ol_facet(
 )
 Run(new_run_id(), facets = list(custom = facet))
 #> <openlineage::Run>
-#>  @ run_id: chr "2b9dc1b1-1840-4eff-8ac4-3901706fdabb"
+#>  @ run_id: chr "5b466d32-ade6-4de1-8eed-fcc13ffe0764"
 #>  @ facets: List of 1
 #>  .. $ custom: <openlineage::GenericFacet>
 #>  ..  ..@ producer  : chr "https://github.com/pedrobtz/openlineage"
